@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <title>玉堂 · YÙ TÁNG — Imperial Chinese Fine Dining</title>
+  <meta name="description" content="YÙ TÁNG. Where imperial heritage meets modern gastronomy. A Michelin-spirited Chinese fine-dining house of jade, gold and lacquer. Reservations by request." />
+  <meta name="author" content="YÙ TÁNG" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="restaurant" />
+  <meta property="og:title" content="玉堂 · YÙ TÁNG — Imperial Chinese Fine Dining" />
+  <meta property="og:description" content="Where imperial heritage meets modern gastronomy." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://yutang.example" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+
+  <!-- Fonts: Cormorant Garamond (display) + Inter (body) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "YÙ TÁNG · 玉堂",
+    "servesCuisine": "Imperial Chinese",
+    "priceRange": "££££",
+    "image": "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=80",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Hanlin Court, Mayfair",
+      "addressLocality": "London",
+      "postalCode": "W1K",
+      "addressCountry": "GB"
+    },
+    "url": "https://yutang.example",
+    "acceptsReservations": "True"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Cinematic intro / preloader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__mark">玉堂</div>
+      <div class="loader__bar"><span></span></div>
+      <div class="loader__pct">00</div>
+    </div>
+  </div>
+
+  <!-- Progress rail -->
+  <div class="scroll-rail" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__brand" aria-label="YÙ TÁNG home">
+      <span class="nav__brand-cn">玉堂</span>
+      <span class="nav__brand-en">YÙ&nbsp;TÁNG</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#story">Heritage</a>
+      <a href="#cuisine">Cuisine</a>
+      <a href="#experience">Experience</a>
+      <a href="#chef">The Chef</a>
+      <a href="#menu">Menu</a>
+      <a href="#private">Private</a>
+    </nav>
+
+    <button class="nav__cta" data-open-reserve>Reserve</button>
+
+    <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile overlay menu -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <nav class="menu-overlay__links">
+      <a href="#story" data-i="01">Heritage</a>
+      <a href="#cuisine" data-i="02">Signature Cuisine</a>
+      <a href="#experience" data-i="03">The Experience</a>
+      <a href="#chef" data-i="04">The Chef</a>
+      <a href="#menu" data-i="05">Menu</a>
+      <a href="#private" data-i="06">Private Dining</a>
+      <a href="#awards" data-i="07">Recognition</a>
+    </nav>
+    <button class="btn btn--gold menu-overlay__reserve" data-open-reserve>Reserve a Table</button>
+  </div>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="hero">
+      <div class="hero__split">
+        <!-- Left: editorial type -->
+        <div class="hero__left">
+          <p class="hero__eyebrow"><span class="line"></span>London · Mayfair · Est. MMXXV</p>
+          <h1 class="hero__title">
+            <span class="reveal-line"><span>Where Imperial</span></span>
+            <span class="reveal-line"><span>Heritage Meets</span></span>
+            <span class="reveal-line"><span><em>Modern Gastronomy</em></span></span>
+          </h1>
+          <p class="hero__sub">
+            A house of jade, lacquer and antique gold — where a thousand years
+            of Chinese culinary mastery is composed anew, one quiet course at a time.
+          </p>
+          <div class="hero__actions">
+            <button class="btn btn--gold" data-open-reserve>Reserve a Table</button>
+            <a href="#story" class="btn btn--ghost">Explore the Experience
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: cinematic media -->
+        <div class="hero__right">
+          <div class="hero__media" data-parallax-media>
+            <video class="hero__video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1400&q=80">
+              <source src="https://cdn.coverr.co/videos/coverr-pouring-tea-into-a-cup-2643/1080p.mp4" type="video/mp4" />
+            </video>
+            <div class="hero__media-grain"></div>
+            <div class="hero__media-frame"></div>
+          </div>
+          <div class="hero__caption">
+            <span>I.</span>
+            <p>The art of the imperial table, served slowly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll">
+        <span>Scroll</span>
+        <div class="hero__scroll-line"><i></i></div>
+      </div>
+    </section>
+
+    <!-- Marquee divider -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Imperial Heritage</span><span class="dot">✦</span>
+        <span>Michelin Spirit</span><span class="dot">✦</span>
+        <span>Cantonese · Sichuan · Huaiyang</span><span class="dot">✦</span>
+        <span>Tea Ceremony</span><span class="dot">✦</span>
+        <span>Private Dining</span><span class="dot">✦</span>
+        <span>Imperial Heritage</span><span class="dot">✦</span>
+        <span>Michelin Spirit</span><span class="dot">✦</span>
+        <span>Cantonese · Sichuan · Huaiyang</span><span class="dot">✦</span>
+        <span>Tea Ceremony</span><span class="dot">✦</span>
+        <span>Private Dining</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- ===================== SECTION 1 · STORY ===================== -->
+    <section class="story" id="story">
+      <div class="section-head">
+        <span class="section-head__num">01</span>
+        <span class="section-head__label">Our Story</span>
+      </div>
+
+      <div class="story__intro">
+        <h2 class="story__lead" data-reveal>
+          A lineage of fire, patience<br />and <em>profound restraint.</em>
+        </h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline__line" aria-hidden="true"><i></i></div>
+
+        <article class="chapter" data-chapter>
+          <div class="chapter__media" data-parallax-img>
+            <img src="https://images.unsplash.com/photo-1518983546435-91f8b87fe561?auto=format&fit=crop&w=1200&q=80" alt="Antique Chinese architecture and lacquer detail" loading="lazy" />
+          </div>
+          <div class="chapter__text">
+            <span class="chapter__year">Heritage</span>
+            <h3>The Imperial Table</h3>
+            <p>Our kitchen draws from the Hanlin scholars and the Qing court — a
+            tradition where a single dish could occupy a master for a lifetime.
+            We inherit that devotion, and its silence.</p>
+          </div>
+        </article>
+
+        <article class="chapter chapter--reverse" data-chapter>
+          <div class="chapter__media" data-parallax-img>
+            <img src="https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=1200&q=80" alt="Tea being poured in a quiet ceremony" loading="lazy" />
+          </div>
+          <div class="chapter__text">
+            <span class="chapter__year">Philosophy</span>
+            <h3>Stillness as Luxury</h3>
+            <p>True opulence is not abundance but attention. Every gesture at
+            YÙ TÁNG is measured — the pour of tea, the turn of a knife, the
+            quiet between courses where memory is made.</p>
+          </div>
+        </article>
+
+        <article class="chapter" data-chapter>
+          <div class="chapter__media" data-parallax-img>
+            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=1200&q=80" alt="Refined dim sum craftsmanship" loading="lazy" />
+          </div>
+          <div class="chapter__text">
+            <span class="chapter__year">Tradition</span>
+            <h3>The Hand of the Master</h3>
+            <p>Dough folded eighteen times. Duck lacquered over four days.
+            Stock clarified until it holds light like glass. Craft, here, is
+            measured not in minutes but in generations.</p>
+          </div>
+        </article>
+
+        <article class="chapter chapter--reverse" data-chapter>
+          <div class="chapter__media" data-parallax-img>
+            <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=1200&q=80" alt="Regional Chinese landscape" loading="lazy" />
+          </div>
+          <div class="chapter__text">
+            <span class="chapter__year">Region</span>
+            <h3>Four Winds, One House</h3>
+            <p>Cantonese clarity, Sichuan fire, Huaiyang elegance, Jiangnan
+            sweetness — gathered under a single lacquered roof and composed
+            into one seamless, seasonal narrative.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 2 · SIGNATURE CUISINE ===================== -->
+    <section class="cuisine" id="cuisine">
+      <div class="section-head section-head--center">
+        <span class="section-head__num">02</span>
+        <span class="section-head__label">Signature Cuisine</span>
+      </div>
+
+      <h2 class="cuisine__title" data-reveal>Each dish, a single<br /><em>act of devotion.</em></h2>
+
+      <div class="dishes">
+        <!-- item -->
+        <article class="dish" data-dish>
+          <div class="dish__index">壹 / 01</div>
+          <div class="dish__main">
+            <h3 class="dish__name">Imperial Peking Duck</h3>
+            <span class="dish__zh">北京烤鴨</span>
+          </div>
+          <div class="dish__media">
+            <img src="https://images.unsplash.com/photo-1582530239802-c9d39e0c8df3?auto=format&fit=crop&w=1100&q=80" alt="Peking duck carving at the table" loading="lazy" />
+          </div>
+          <div class="dish__detail">
+            <p>Four days of air-drying and a hand-lacquered glaze of maltose and
+            spiced honey. Carved tableside into mirror-bright skin and silk-soft
+            flesh, served with paper-thin pancakes and a single drop of
+            twenty-year vinegar.</p>
+            <ul>
+              <li>Aged Cherry Valley duck</li>
+              <li>Maltose & osmanthus glaze</li>
+              <li>Pairing · Aged Shaoxing, 1998</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dish" data-dish>
+          <div class="dish__index">貳 / 02</div>
+          <div class="dish__main">
+            <h3 class="dish__name">Dim Sum Collection</h3>
+            <span class="dish__zh">點心薈萃</span>
+          </div>
+          <div class="dish__media">
+            <img src="https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=1100&q=80" alt="Premium dim sum collection" loading="lazy" />
+          </div>
+          <div class="dish__detail">
+            <p>A jewelled procession of translucent parcels — crystal lobster
+            dumplings, gold-leafed har gow, black truffle siu mai — each folded
+            by hand into eighteen precise pleats.</p>
+            <ul>
+              <li>Hand-folded, eighteen pleats</li>
+              <li>Wild-caught lobster & truffle</li>
+              <li>Pairing · Jasmine Dragon Pearl</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dish" data-dish>
+          <div class="dish__index">叁 / 03</div>
+          <div class="dish__main">
+            <h3 class="dish__name">Live Seafood</h3>
+            <span class="dish__zh">海中珍味</span>
+          </div>
+          <div class="dish__media">
+            <img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=1100&q=80" alt="Pristine seafood presentation" loading="lazy" />
+          </div>
+          <div class="dish__detail">
+            <p>Selected each dawn from our living tanks — abalone braised nine
+            hours, geoduck dressed in aged soy, and South Australian rock lobster
+            poached in clarified ginger broth.</p>
+            <ul>
+              <li>Selected live, daily</li>
+              <li>Nine-hour braised abalone</li>
+              <li>Pairing · Chablis Grand Cru</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dish" data-dish>
+          <div class="dish__index">肆 / 04</div>
+          <div class="dish__main">
+            <h3 class="dish__name">Wagyu Creations</h3>
+            <span class="dish__zh">和牛雅饌</span>
+          </div>
+          <div class="dish__media">
+            <img src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?auto=format&fit=crop&w=1100&q=80" alt="A5 Wagyu creation" loading="lazy" />
+          </div>
+          <div class="dish__detail">
+            <p>A5 Miyazaki wagyu, seared over binchotan and lacquered with
+            black-bean reduction, finished with a whisper of aged tangerine
+            peel and Sichuan blossom.</p>
+            <ul>
+              <li>A5 Miyazaki, BMS 12</li>
+              <li>Binchotan & black bean</li>
+              <li>Pairing · Barolo Riserva</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dish" data-dish>
+          <div class="dish__index">伍 / 05</div>
+          <div class="dish__main">
+            <h3 class="dish__name">Seasonal Tasting Menu</h3>
+            <span class="dish__zh">時令品鑑</span>
+          </div>
+          <div class="dish__media">
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1100&q=80" alt="Seasonal tasting menu composition" loading="lazy" />
+          </div>
+          <div class="dish__detail">
+            <p>Twelve movements that follow the turning of the year — a quiet
+            narrative of fire, broth and blossom, conceived anew each season by
+            the chef and never repeated.</p>
+            <ul>
+              <li>Twelve movements</li>
+              <li>Re-composed each season</li>
+              <li>Pairing · Sommelier flight</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 3 · THE EXPERIENCE ===================== -->
+    <section class="experience" id="experience">
+      <div class="section-head">
+        <span class="section-head__num">03</span>
+        <span class="section-head__label">The Experience</span>
+      </div>
+
+      <div class="experience__intro">
+        <h2 data-reveal>Five rooms. One<br /><em>continuous reverie.</em></h2>
+        <p data-reveal>Drag to wander through the house — each space conceived as
+        an architectural pause, from the grand lacquered hall to the candle-lit
+        cellar beneath.</p>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <div class="gallery__track" id="galleryTrack">
+          <figure class="gcard">
+            <div class="gcard__img"><img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?auto=format&fit=crop&w=1100&q=80" alt="Main dining room" loading="lazy" /></div>
+            <figcaption><span>01</span><h3>The Grand Hall</h3><p>Lacquered walls, jade inlay, a ceiling of antique gold leaf.</p></figcaption>
+          </figure>
+          <figure class="gcard">
+            <div class="gcard__img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=80" alt="Chef's table" loading="lazy" /></div>
+            <figcaption><span>02</span><h3>The Chef's Table</h3><p>Eight seats at the pass, an evening conducted by the master himself.</p></figcaption>
+          </figure>
+          <figure class="gcard">
+            <div class="gcard__img"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1100&q=80" alt="Private dining suite" loading="lazy" /></div>
+            <figcaption><span>03</span><h3>Private Suites</h3><p>Three intimate rooms behind silk doors, for the most discreet of evenings.</p></figcaption>
+          </figure>
+          <figure class="gcard">
+            <div class="gcard__img"><img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=1100&q=80" alt="Tea lounge" loading="lazy" /></div>
+            <figcaption><span>04</span><h3>The Tea Lounge</h3><p>A ceremony of rare leaves, poured in candlelight before you dine.</p></figcaption>
+          </figure>
+          <figure class="gcard">
+            <div class="gcard__img"><img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1100&q=80" alt="Wine cellar" loading="lazy" /></div>
+            <figcaption><span>05</span><h3>The Cellar</h3><p>Twelve thousand bottles beneath stone, from Burgundy to aged Shaoxing.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="gallery__hint"><span>Drag</span> <i></i> <span>to explore</span></div>
+    </section>
+
+    <!-- ===================== SECTION 4 · MEET THE CHEF ===================== -->
+    <section class="chef" id="chef">
+      <div class="section-head">
+        <span class="section-head__num">04</span>
+        <span class="section-head__label">Meet the Chef</span>
+      </div>
+
+      <div class="chef__layout">
+        <div class="chef__portrait" data-parallax-img>
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1000&q=80" alt="Chef portrait" loading="lazy" />
+          <div class="chef__portrait-tag">Chef-Patron</div>
+        </div>
+
+        <div class="chef__body">
+          <p class="chef__kicker">Chef-Patron</p>
+          <h2 class="chef__name">Chén Yùlán</h2>
+          <p class="chef__zh">陳玉蘭</p>
+
+          <p class="chef__intro">Three decades between Hong Kong, Chengdu and
+          Paris. A guardian of imperial technique and a quiet radical — Chef Chén
+          composes menus the way a calligrapher composes a single character:
+          with absolute control, and absolute feeling.</p>
+
+          <div class="chef__grid">
+            <div>
+              <h4>Awards</h4>
+              <p>Three Michelin Stars · Asia's 50 Best · Relais &amp; Châteaux Grand Chef</p>
+            </div>
+            <div>
+              <h4>Philosophy</h4>
+              <p>"Restraint is the highest seasoning. The finest dish leaves something unsaid."</p>
+            </div>
+            <div>
+              <h4>Experience</h4>
+              <p>Lung King Heen · Mr&nbsp;&amp;&nbsp;Mrs Bund · The Araki, London</p>
+            </div>
+            <div>
+              <h4>Signature</h4>
+              <p>Four-day lacquered duck · Living broths · Imperial knife work</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="chef__quote" data-quote>
+        <span class="reveal-word">“We</span> <span class="reveal-word">do</span>
+        <span class="reveal-word">not</span> <span class="reveal-word">cook</span>
+        <span class="reveal-word">to</span> <span class="reveal-word">impress.</span>
+        <span class="reveal-word">We</span> <span class="reveal-word">cook</span>
+        <span class="reveal-word">to</span> <span class="reveal-word">be</span>
+        <span class="reveal-word">remembered.”</span>
+      </blockquote>
+    </section>
+
+    <!-- ===================== MENU EXPERIENCE ===================== -->
+    <section class="menu" id="menu">
+      <div class="section-head section-head--center">
+        <span class="section-head__num">05</span>
+        <span class="section-head__label">The Menu</span>
+      </div>
+      <h2 class="menu__title" data-reveal>An interactive<br /><em>tasting library.</em></h2>
+
+      <div class="menu__filters" id="menuFilters">
+        <button class="chip is-active" data-filter="all">All</button>
+        <button class="chip" data-filter="signature">Signature</button>
+        <button class="chip" data-filter="dim-sum">Dim Sum</button>
+        <button class="chip" data-filter="seafood">Seafood</button>
+        <button class="chip" data-filter="meat">Meat &amp; Fire</button>
+        <button class="chip" data-filter="dessert">Dessert</button>
+      </div>
+
+      <div class="menu__grid" id="menuGrid"><!-- injected by JS --></div>
+    </section>
+
+    <!-- ===================== SECTION 5 · PRIVATE DINING ===================== -->
+    <section class="private" id="private">
+      <div class="private__bg" data-parallax-img>
+        <img src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=1600&q=80" alt="Private dining suite in candlelight" loading="lazy" />
+      </div>
+      <div class="private__overlay"></div>
+
+      <div class="private__content">
+        <div class="section-head">
+          <span class="section-head__num">06</span>
+          <span class="section-head__label">Private Dining</span>
+        </div>
+        <h2 data-reveal>Occasions held<br /><em>in confidence.</em></h2>
+        <p class="private__lead" data-reveal>From board-level dinners to weddings of
+        state, our private suites are conceived as a stage for the irreplaceable evening.</p>
+
+        <ul class="private__list">
+          <li><span>I</span> Business &amp; Board Dinners</li>
+          <li><span>II</span> Weddings &amp; Celebrations</li>
+          <li><span>III</span> VIP &amp; Diplomatic Hosting</li>
+          <li><span>IV</span> Exclusive Buyouts</li>
+        </ul>
+
+        <form class="inquiry" id="inquiryForm" novalidate>
+          <h3>Private Enquiry</h3>
+          <div class="inquiry__row">
+            <label>Full Name<input type="text" name="name" required placeholder="Your name" /></label>
+            <label>Email<input type="email" name="email" required placeholder="you@email.com" /></label>
+          </div>
+          <div class="inquiry__row">
+            <label>Occasion
+              <select name="occasion">
+                <option>Business Dinner</option>
+                <option>Wedding</option>
+                <option>VIP Experience</option>
+                <option>Private Celebration</option>
+                <option>Full Buyout</option>
+              </select>
+            </label>
+            <label>Guests<input type="number" name="guests" min="2" placeholder="e.g. 12" /></label>
+          </div>
+          <label>Your Vision<textarea name="message" rows="3" placeholder="Tell us about your evening…"></textarea></label>
+          <button type="submit" class="btn btn--gold">Submit Enquiry</button>
+          <p class="inquiry__note" id="inquiryNote" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 6 · AWARDS ===================== -->
+    <section class="awards" id="awards">
+      <div class="section-head section-head--center">
+        <span class="section-head__num">07</span>
+        <span class="section-head__label">Recognition</span>
+      </div>
+      <h2 class="awards__title" data-reveal>Quietly, the world<br /><em>took note.</em></h2>
+
+      <div class="counters">
+        <div class="counter" data-counter>
+          <span class="counter__num" data-to="3">0</span>
+          <span class="counter__label">Michelin Stars</span>
+        </div>
+        <div class="counter" data-counter>
+          <span class="counter__num" data-to="12">0</span>
+          <span class="counter__label">Years of Mastery</span>
+        </div>
+        <div class="counter" data-counter>
+          <span class="counter__num" data-to="50">0</span>
+          <span class="counter__label">Asia's 50 Best</span>
+        </div>
+        <div class="counter" data-counter>
+          <span class="counter__num" data-to="12000">0</span>
+          <span class="counter__label">Bottles in Cellar</span>
+        </div>
+      </div>
+
+      <div class="accolades">
+        <p data-reveal>Three Michelin Stars · 2023 — 2025</p>
+        <p data-reveal>The World's 50 Best Restaurants · Top 20</p>
+        <p data-reveal>Relais &amp; Châteaux · Grand Chef</p>
+        <p data-reveal>Wine Spectator · Grand Award</p>
+        <p data-reveal>Robb Report · Best of the Best</p>
+      </div>
+    </section>
+
+    <!-- ===================== CLOSING / RESERVE ===================== -->
+    <section class="closing" id="closing">
+      <div class="closing__inner">
+        <p class="closing__eyebrow">By Reservation Only</p>
+        <h2 class="closing__title" data-reveal>The table<br /><em>awaits you.</em></h2>
+        <button class="btn btn--gold btn--lg" data-open-reserve>Reserve a Table</button>
+        <p class="closing__hours">Dinner · Tuesday to Sunday · 18:00 — late</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__cn">玉堂</span>
+        <span class="footer__en">YÙ TÁNG</span>
+        <p>Where imperial heritage meets modern gastronomy.</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h4>Visit</h4>
+          <p>1 Hanlin Court<br />Mayfair, London W1K</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><a href="tel:+442070000000">+44 20 7000 0000</a><br /><a href="mailto:reserve@yutang.example">reserve@yutang.example</a></p>
+        </div>
+        <div>
+          <h4>Hours</h4>
+          <p>Tue — Sun<br />18:00 — late</p>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <p><a href="#">Instagram</a><br /><a href="#">WeChat</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© MMXXV YÙ TÁNG. All rights reserved.</span>
+      <span>Crafted in the spirit of the imperial table.</span>
+    </div>
+  </footer>
+
+  <!-- ===================== RESERVATION MODAL ===================== -->
+  <div class="reserve" id="reserve" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Reservation">
+    <div class="reserve__scrim" data-close-reserve></div>
+    <div class="reserve__panel">
+      <button class="reserve__close" data-close-reserve aria-label="Close">✕</button>
+      <div class="reserve__aside" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?auto=format&fit=crop&w=900&q=80" alt="" />
+        <div class="reserve__aside-text">
+          <span>玉堂</span>
+          <p>An evening composed for you.</p>
+        </div>
+      </div>
+
+      <form class="reserve__form" id="reserveForm" novalidate>
+        <p class="reserve__step-label">Reservation</p>
+        <h3 class="reserve__title">Reserve a Table</h3>
+
+        <div class="reserve__row">
+          <label>Date
+            <input type="date" name="date" required />
+          </label>
+          <label>Time
+            <select name="time" required>
+              <option value="">Select</option>
+              <option>18:00</option><option>18:30</option><option>19:00</option>
+              <option>19:30</option><option>20:00</option><option>20:30</option>
+              <option>21:00</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="reserve__guests">Guests
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
+            <span id="guestCount">2</span>
+            <input type="hidden" name="guests" value="2" />
+            <button type="button" data-step="1" aria-label="More guests">+</button>
+          </div>
+        </label>
+
+        <div class="reserve__row">
+          <label>Name<input type="text" name="name" required placeholder="Your name" /></label>
+          <label>Phone<input type="tel" name="phone" required placeholder="+44…" /></label>
+        </div>
+
+        <label>Dining Preference
+          <select name="experience">
+            <option>Main Dining Room</option>
+            <option>Chef's Table</option>
+            <option>Private Suite</option>
+            <option>Tea Lounge</option>
+            <option>Tasting Menu</option>
+          </select>
+        </label>
+
+        <label>Special Occasion &amp; Requests
+          <textarea name="notes" rows="2" placeholder="Anniversary, dietary notes, VIP requests…"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn--gold btn--full">Confirm Request</button>
+        <p class="reserve__fineprint">A concierge will confirm your reservation within the hour.</p>
+        <p class="reserve__success" id="reserveSuccess" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- GSAP + ScrollTrigger + Lenis (smooth scroll) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.0.42/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
