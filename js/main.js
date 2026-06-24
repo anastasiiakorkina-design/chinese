@@ -36,7 +36,7 @@
 
   /* ---------------- Menu data ---------------- */
   const MENU = [
-    { name: 'Imperial Peking Duck', zh: '北京烤鴨', price: '£128', cat: 'signature', desc: 'Four-day lacquered, carved tableside with osmanthus honey and twenty-year vinegar.', pair: 'Aged Shaoxing, 1998', img: 'https://images.unsplash.com/photo-1582530239802-c9d39e0c8df3?auto=format&fit=crop&w=800&q=80' },
+    { name: 'Imperial Peking Duck', zh: '北京烤鴨', price: '£128', cat: 'signature', desc: 'Four-day lacquered, carved tableside with osmanthus honey and twenty-year vinegar.', pair: 'Aged Shaoxing, 1998', img: 'https://loremflickr.com/900/620/peking,duck,roast?lock=24' },
     { name: 'Crystal Lobster Dumpling', zh: '水晶龍蝦餃', price: '£42', cat: 'dim-sum', desc: 'Translucent parcels of wild-caught lobster, folded in eighteen pleats.', pair: 'Jasmine Dragon Pearl', img: 'https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=80' },
     { name: 'Black Truffle Siu Mai', zh: '黑松露燒賣', price: '£38', cat: 'dim-sum', desc: 'Pork and prawn crowned with Périgord truffle and a leaf of gold.', pair: 'Champagne, Blanc de Blancs', img: 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80' },
     { name: 'Nine-Hour Braised Abalone', zh: '九小時鮑魚', price: '£96', cat: 'seafood', desc: 'South African abalone, braised in superior stock until it yields to a spoon.', pair: 'Chablis Grand Cru', img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=800&q=80' },
@@ -358,8 +358,33 @@
     return lenis;
   }
 
+  /* ---------------- Graceful image fallbacks ----------------
+     Any image that fails to load degrades to an elegant gold-on-emerald
+     placeholder bearing its name — so a dead URL never shows a broken icon. */
+  function applyImgFallback(img) {
+    if (!(img instanceof HTMLImageElement) || img.dataset.fb) return;
+    img.dataset.fb = '1';
+    const wrap = img.parentElement;
+    if (!wrap) return;
+    wrap.classList.add('img-fallback');
+    wrap.setAttribute('data-label', img.getAttribute('alt') || 'YÙ TÁNG');
+    img.style.visibility = 'hidden';
+  }
+  function initImageFallbacks() {
+    // future failures (capture — the error event does not bubble)
+    document.addEventListener('error', (e) => applyImgFallback(e.target), true);
+    // images that already failed before this handler attached
+    sweepBrokenImages();
+  }
+  function sweepBrokenImages() {
+    document.querySelectorAll('img').forEach((img) => {
+      if (img.complete && img.naturalWidth === 0) applyImgFallback(img);
+    });
+  }
+
   /* ---------------- Boot ---------------- */
   function boot() {
+    initImageFallbacks();
     const lenis = initLenis();
     initNav();
     buildMenu();

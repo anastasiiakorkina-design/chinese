@@ -589,6 +589,22 @@ body::before{
 .reserve__success{ margin-top:1rem; color:var(--jade-soft); font-size:.86rem; letter-spacing:normal; text-transform:none; }
 
 /* ============================================================
+   IMAGE FALLBACK (graceful degradation for any dead URL)
+   ============================================================ */
+.img-fallback::after{
+  content:attr(data-label);
+  position:absolute; inset:0; z-index:1;
+  display:grid; place-items:center; text-align:center; padding:1.6rem;
+  font-family:var(--display); font-style:italic;
+  font-size:clamp(1.1rem,2.4vw,1.7rem); letter-spacing:.01em; line-height:1.3;
+  color:var(--gold);
+  background:
+    radial-gradient(120% 90% at 28% 0%, rgba(197,165,114,.12), transparent 58%),
+    linear-gradient(155deg, var(--emerald) 0%, var(--lacquer) 72%);
+  border:1px solid var(--line);
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width:1024px){
